@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h4 mb-3 fw-bold">Resultado da Operação</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} d-flex align-items-center fs-6" role="alert">
+                <span class="me-2 fw-bold fs-5">
+                    {% if category == 'success' %}✓{% else %}!{% endif %}
+                </span>
+                <div>{{ message }}</div>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<h2 class="h6 fw-bold mt-4 mb-2">Saldo Atualizado do Estoque</h2>
+<ul class="list-group mb-4">
+    {% for item in itens %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ item.nome }}
+            <span class="badge {{ 'bg-warning text-dark' if item.quantidade <= 5 else 'bg-primary' }} rounded-pill fs-6">
+                {{ item.quantidade }} un.
+            </span>
+        </li>
+    {% endfor %}
+</ul>
+
+<div class="d-grid">
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary btn-acessivel">
+        Voltar ao Início
+    </a>
+</div>
+{% endblock %}
