@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if familia %}
+    <h1 class="h4 mb-3 fw-bold">Registrar Entrega</h1>
+    <div class="card mb-3 bg-light">
+        <div class="card-body py-2">
+            <strong>Família:</strong> {{ familia.nome }}<br>
+            <strong>CPF:</strong> {{ familia.cpf }} | 
+            <strong>Status:</strong> {{ 'Ativo' if familia.ativo else 'Inativo' }}
+        </div>
+    </div>
+
+    <form action="{{ url_for('main.registrar_entrega', familia_id=familia.id) }}" method="POST">
+        <div class="mb-3">
+            <label for="item_id" class="form-label fw-semibold">Item para Entrega</label>
+            <select id="item_id" name="item_id" class="form-select" required>
+                <option value="">Selecione um item...</option>
+                {% for item in itens %}
+                    <option value="{{ item.id }}">
+                        {{ item.nome }} (Saldo: {{ item.quantidade }} un.)
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label for="quantidade" class="form-label fw-semibold">Quantidade</label>
+            <input type="number" id="quantidade" name="quantidade" class="form-control" 
+                   value="1" min="1" required>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-success btn-acessivel">
+                Confirmar Entrega
+            </button>
+            <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary btn-acessivel">
+                Cancelar e Voltar
+            </a>
+        </div>
+    </form>
+{% else %}
+    <h1 class="h4 mb-3 fw-bold">Cadastrar Nova Família</h1>
+    <form action="{{ url_for('main.cadastrar_familia') }}" method="POST">
+        <div class="mb-3">
+            <label for="nome" class="form-label fw-semibold">Nome Completo *</label>
+            <input type="text" id="nome" name="nome" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="cpf" class="form-label fw-semibold">CPF *</label>
+            <input type="text" id="cpf" name="cpf" class="form-control" placeholder="000.000.000-00" required>
+        </div>
+        <div class="mb-3">
+            <label for="endereco" class="form-label fw-semibold">Endereço *</label>
+            <input type="text" id="endereco" name="endereco" class="form-control" required>
+        </div>
+        <div class="mb-4">
+            <label for="dependentes" class="form-label fw-semibold">Número de Dependentes</label>
+            <input type="number" id="dependentes" name="dependentes" class="form-control" value="0" min="0">
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary btn-acessivel">
+                Salvar Cadastro
+            </button>
+            <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary btn-acessivel">
+                Voltar ao Início
+            </a>
+        </div>
+    </form>
+{% endif %}
+{% endblock %}
